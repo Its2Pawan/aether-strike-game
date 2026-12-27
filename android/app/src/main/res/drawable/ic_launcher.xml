@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original vector icon: dark rounded square, amber A / strike bolt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#0B0F0C"
+        android:pathData="M8,0 L100,0 Q108,0 108,8 L108,100 Q108,108 100,108 L8,108 Q0,108 0,100 L0,8 Q0,0 8,0 Z" />
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M54,14 L86,92 L70,92 L63,72 L45,72 L38,92 L22,92 Z M54,42 L49,60 L59,60 Z" />
+    <path
+        android:fillColor="#2ECC71"
+        android:pathData="M62,20 L44,56 L56,56 L48,88 L76,48 L63,48 Z" />
+</vector>

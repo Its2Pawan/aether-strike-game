@@ -1,0 +1,19 @@
+# NEVER commit APKs / build output to repo code.
+# APKs go to GitHub Releases only (see .github/workflows/release-apk.yml).
+*.apk
+*.aab
+*.apks
+*.xapk
+*.dex
+*.keystore
+*.jks
+.gradle/
+build/
+app/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+dist/
+*.iml
+.idea/
