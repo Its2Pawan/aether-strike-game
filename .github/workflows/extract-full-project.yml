@@ -1,0 +1,58 @@
+name: Extract full project
+"on":
+  push:
+    paths:
+      - "aether-strike-full.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project into repository root
+        run: |
+          set -euo pipefail
+          test -f aether-strike-full.zip
+          rm -rf /tmp/aether-extract
+          mkdir -p /tmp/aether-extract
+          unzip -q aether-strike-full.zip -d /tmp/aether-extract
+          SRC=""
+          if [ -f /tmp/aether-extract/package.json ]; then
+            SRC=/tmp/aether-extract
+          else
+            for d in /tmp/aether-extract/*/; do
+              if [ -f "${d}package.json" ] && [ -f "${d}index.html" ]; then
+                SRC="${d%/}"
+                break
+              fi
+            done
+          fi
+          if [ -z "$SRC" ]; then
+            echo "Could not find project root in archive:"
+            find /tmp/aether-extract -maxdepth 3 -print
+            exit 1
+          fi
+          echo "Project root: $SRC"
+          ls -la "$SRC"
+          for p in index.html src server package.json vite.config.js vercel.json Dockerfile README.md tests .env.example .gitignore; do
+            if [ ! -e "$SRC/$p" ]; then
+              echo "Missing expected path: $p"
+              exit 1
+            fi
+          done
+          rm -rf "$SRC/.git" "$SRC/__MACOSX"
+          cp -a "$SRC"/. .
+          rm -f aether-strike-full.zip
+          rm -f .github/workflows/extract-full-project.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          ls -la
+      - name: Commit full project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Full production project: modular src, WebSocket server, Vite build"
+          git push
